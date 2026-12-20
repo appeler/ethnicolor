@@ -46,11 +46,11 @@ The project welcomes contributions from everyone! In fact, it depends on it. To 
 
 ## 🔗 Adjacent Repositories
 
-- [appeler/ethnicolr](https://github.com/appeler/ethnicolr) — Canonical package for name-based race and ethnicity estimates using Census, voter-file, and Wikipedia/Wikidata models.
+- [appeler/ethnicolr](https://github.com/appeler/ethnicolr) — Estimate race and ethnicity patterns associated with names in Python, using Census, voter-file and Wikipedia models
 - [appeler/ethnicolr2](https://github.com/appeler/ethnicolr2) — Maintenance-only preservation of legacy name-based race and ethnicity models. Use appeler/ethnicolr for new projects.
 - [appeler/colornumber](https://github.com/appeler/colornumber) — Predict the distribution of race/ethnicity for a last name
 - [appeler/dime_race](https://github.com/appeler/dime_race) — Using ethnicolr to predict DIME
-- [appeler/outkast](https://github.com/appeler/outkast) — Using data from over 140M+ Indians from the SECC 2011, we map last names to caste \(SC, ST, Other\)
+- [appeler/outkast](https://github.com/appeler/outkast) — Look up SC, ST and other caste-group shares for Indian surnames from the 2011 SECC, with disclosure limits
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
