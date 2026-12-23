@@ -3,3 +3,7 @@
 .RData
 lit
 dev/
+
+/docs/
+*.tar.gz
+*.Rcheck/

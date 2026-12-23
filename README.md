@@ -1,46 +1,56 @@
-## ethnicolor: Impute Race and Ethnicity Based on Name
+# ethnicolor
 
-[![Build Status](https://travis-ci.org/appeler/ethnicolor.svg?branch=master)](https://travis-ci.org/appeler/ethnicolor)
-[![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/ethnicolor)](https://cran.r-project.org/package=ethnicolor)
-[![codecov](https://codecov.io/gh/soodoku/ethnicolor/branch/master/graph/badge.svg)](https://codecov.io/gh/soodoku/ethnicolor)
-![](http://cranlogs.r-pkg.org/badges/grand-total/ethnicolor)
+Use [ethnicolr](https://github.com/appeler/ethnicolr) from R to look up Census
+name frequencies or estimate name patterns with Census, voter file and
+Wikipedia models. Each estimate describes patterns in a reference population.
+A name cannot establish an individual's identity. Use these outputs for
+aggregate research and avoid decisions about individuals.
 
-### Data
-
-The data are from:
-
-* [The 2000 Census](https://github.com/soodoku/ethnicolor/tree/master/data-raw/census)
-* [The 2010 Census](https://github.com/soodoku/ethnicolor/tree/master/data-raw/census)
-* The Florida Voter Registration File from February 2017. Request access to the data [here](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/UBIG3F) or request your own copy from the Florida Secretary of State. 
-* [Wikipedia Data](https://github.com/soodoku/ethnicolor/tree/master/data-raw/wiki)
-
-### Included Models for Imputing Race
-
-* `census_ln` will simply append data from the 2000 and 2010 census. For some mild processing that underlies it, see [here](https://github.com/soodoku/ethnicolor/tree/master/data-raw/census).
-* `pred_census_ln` exposes a model based off Florida Voter Registration Last Name Data. For details, see [here](https://github.com/soodoku/ethnicolor/tree/master/data-raw/fl_voter_reg)
-* `pred_fl_reg_ln` exposes a model built using Florida Voter Registration data. Utilizes only the surname. For details, see [here](https://github.com/soodoku/ethnicolor/tree/master/data-raw/fl_voter_reg)
-* `pred_fl_reg_ln` exposes a model built using Florida Voter Registration data. Utilizes the first name, middle name (if there), last name, and suffix (if there). For details, see [here](https://github.com/soodoku/ethnicolor/tree/master/data-raw/fl_voter_reg)
-
-### Installation
-
-To get the current development version from GitHub:
+## Installation
 
 ```r
-# install.packages("devtools")
-devtools::install_github("soodoku/ethnicolor")
+remotes::install_github("appeler/ethnicolor", ref = "refactor/reticulate")
 ```
 
-### Related Information
+The first lookup or estimate can download Python and dependencies including
+PyTorch. Reticulate manages this automatically. To use your own environment,
+set `RETICULATE_PYTHON` before starting R. It must have Python 3.13 or later
+and `ethnicolr>=2.1.1,<3`. The models run locally.
 
-For Python package that provides roughly the same functionality, see [ethnicolr](https://github.com/soodoku/ethnicolr).
+If reticulate selects an obsolete virtual environment, run this once in a
+fresh R session before using Python. It applies only to that session.
 
-### License
+```r
+Sys.setenv(RETICULATE_USE_MANAGED_VENV = "yes")
+```
 
-Scripts are released under the [MIT License](https://opensource.org/licenses/MIT).
+## Look up a surname
 
-### Contributor Code of Conduct
+```r
+library(ethnicolor)
+people <- data.frame(last = c("Smith", NA, "Smith", "NA"))
+out <- lookup_census_surname(people, "last")
+out[c("last", "scored", "abstention_reason", "model_id")]
+```
 
-The project welcomes contributions from everyone! In fact, it depends on it. To maintain this welcoming atmosphere, and to collaborate in a fun and productive way, we expect contributors to the project to abide by the [Contributor Code of Conduct](http://contributor-covenant.org/version/1/0/0/).
+The two Smith rows remain separate. The missing value has reason
+`missing-name`. The text "NA" is a literal name and gets
+`out-of-dictionary` in the 2020 table. The Census `pct` columns use
+percentages from 0 to 100. Model probabilities range from 0 to 1.
+
+To estimate from both parts of a name, use
+`estimate_census_full_name(people, "last", "first")` with a data frame
+containing those two columns. See `?lookup_census_surname` for all 11
+functions. They use the Python function names and accept R data frames.
+Only selected name columns and a row number cross the Python boundary.
+Rename any existing columns that would conflict with the model output.
+
+## Migrating
+
+Replace `census_ln(x)` with `lookup_census_surname(data.frame(last = x), "last", year = 2010)`.
+Call it separately for 2000 or 2020. Replace the Florida surname interface
+with `estimate_florida_voter_surname()`. Models and categories differ from
+the historical experiments in [archive](archive/README.md).
 
 <!-- adjacent:start -->
 

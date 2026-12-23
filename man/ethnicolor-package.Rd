@@ -2,14 +2,28 @@
 % Please edit documentation in R/ethnicolor.R
 \docType{package}
 \name{ethnicolor-package}
-\alias{ethnicolor-package}
 \alias{ethnicolor}
-\title{ethnicolor: Impute race based on names}
+\alias{ethnicolor-package}
+\title{ethnicolor: Name Pattern Estimates with 'ethnicolr'}
 \description{
-Impute race and ethnicity based on last name or the full name using census data, voter registration data, and data from Wikipedia. The package exposes validated ML models to predict race and ethnicity.
+Look up published Census name frequencies and estimate name patterns using Census, voter file, and Wikipedia models through the Python package 'ethnicolr'. Retain the reference population, model version and abstention information for each row.
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/appeler/ethnicolor}
+  \item Report bugs at \url{https://github.com/appeler/ethnicolor/issues}
+}
+
 }
 \author{
-Gaurav Sood
+\strong{Maintainer}: Gaurav Sood \email{gsood07@gmail.com}
 
-Pete Mohanty
+Authors:
+\itemize{
+  \item Gaurav Sood \email{gsood07@gmail.com}
+  \item Pete Mohanty
 }
+
+}
+\keyword{internal}

@@ -1,23 +1,26 @@
 Package: ethnicolor
-Title: Impute Race and Ethnicity Based on Name 
-Version: 0.1.1
-Author: c(person("Gaurav", "Sood", email = "gsood07@gmail.com", role = c("aut", "cre")), person("Pete", "Mohanty", email = "pete.mohanty@gmail.com", role = "aut"))
-Maintainer: Gaurav Sood <gsood07@gmail.com>
-Description: Impute race and ethnicity based on last name or the 
-    full name using census data, voter registration data, and data
-    from Wikipedia. The package exposes validated ML models to 
-    predict race and ethnicity. 
-Depends:
-    R (>= 3.3.2)
+Title: Name Pattern Estimates with 'ethnicolr'
+Version: 0.2.0.9000
+Authors@R: c(
+    person("Gaurav", "Sood", email = "gsood07@gmail.com", role = c("aut", "cre")),
+    person("Pete", "Mohanty", role = "aut"))
+Description: Look up published Census name frequencies and estimate name
+    patterns using Census, voter file, and Wikipedia models through the
+    Python package 'ethnicolr'. Retain the reference population, model
+    version and abstention information for each row.
 License: MIT + file LICENSE
-URL: http://github.com/soodoku/ethnicolor
-BugReports: http://github.com/soodoku/ethnicolor/issues
+URL: https://github.com/appeler/ethnicolor
+BugReports: https://github.com/appeler/ethnicolor/issues
 Encoding: UTF-8
-LazyData: true
-RoxygenNote: 6.0.1
-VignetteBuilder: knitr
+Depends: R (>= 4.1.0)
+Imports:
+    checkmate,
+    reticulate (>= 1.41.0)
 Suggests:
-    testthat,
+    knitr,
     rmarkdown,
-    knitr (>= 1.11),
-    lintr
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

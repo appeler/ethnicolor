@@ -1,9 +1,6 @@
+^archive$
+^docs$
+^\.github$
+^\.lintr$
 ^.*\.Rproj$
 ^\.Rproj\.user$
-^data-raw$
-^docs$
-^lit$
-^.travis.yml$
-^appveyor.yml$
-.lintr
-dev/
