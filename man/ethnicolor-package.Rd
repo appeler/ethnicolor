@@ -12,6 +12,7 @@ Look up published Census name frequencies and estimate name patterns using Censu
 Useful links:
 \itemize{
   \item \url{https://github.com/appeler/ethnicolor}
+  \item \url{https://appeler.github.io/ethnicolor/}
   \item Report bugs at \url{https://github.com/appeler/ethnicolor/issues}
 }
 

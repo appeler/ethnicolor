@@ -21,6 +21,10 @@ ethnicolr <- function() {
 # object for a whole column. Keep nested conformal sets as list columns.
 result_columns <- function(result) {
   columns <- reticulate::py_to_r(result$to_dict("list"))
+  # An entirely unscored batch has numeric NaNs even for set columns.
+  for (name in names(columns)[endsWith(names(columns), "_set")]) {
+    columns[[name]] <- as.list(columns[[name]])
+  }
   strings <- result$select_dtypes(include = c("string", "object"))$columns
   for (name in reticulate::py_to_r(strings$tolist())) {
     if (endsWith(name, "_set")) next

@@ -58,6 +58,8 @@ test_that("optional model settings reach the Python backend", {
   expect_equal(draws$uncertainty_level, rep(0.9, 3))
   sets <- estimate_census_surname(input, "last", conformal_coverage = 0.9)
   expect_type(sets$race_set, "list")
+  missing <- estimate_census_surname(input[3, , drop = FALSE], "last", conformal_coverage = 0.9)
+  expect_identical(missing$race_set, sets$race_set[3])
   expect_true(sets$predicted_label[1] %in% sets$race_set[[1]])
   prior <- c(white = 0.5, black = 0.2, hispanic = 0.2, api = 0.1)
   adjusted <- estimate_census_surname(input, "last", target_prior = prior)

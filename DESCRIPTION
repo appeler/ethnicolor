@@ -11,7 +11,7 @@ Description: Look up published Census name frequencies and estimate name
     Python package 'ethnicolr'. Retain the reference population, model
     version and abstention information for each row.
 License: MIT + file LICENSE
-URL: https://github.com/appeler/ethnicolor
+URL: https://github.com/appeler/ethnicolor, https://appeler.github.io/ethnicolor/
 BugReports: https://github.com/appeler/ethnicolor/issues
 Encoding: UTF-8
 Depends: R (>= 4.1.0)

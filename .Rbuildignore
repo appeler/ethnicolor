@@ -6,3 +6,4 @@
 ^\.Rproj\.user$
 ^\.codespellrc$
 ^_pkgdown\.yml$
+^\.git$
