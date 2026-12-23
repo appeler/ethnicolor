@@ -1,0 +1,3 @@
+[codespell]
+builtin = clear,rare,en-GB_to_en-US
+skip = ./archive,./docs

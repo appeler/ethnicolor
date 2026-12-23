@@ -1,4 +1,4 @@
-# ethnicolor
+# ethnicolor — Census name lookups and name-pattern estimates in R
 
 Use [ethnicolr](https://github.com/appeler/ethnicolr) from R to look up Census
 name frequencies or estimate name patterns with Census, voter file and
@@ -9,7 +9,7 @@ aggregate research and avoid decisions about individuals.
 ## Installation
 
 ```r
-remotes::install_github("appeler/ethnicolor", ref = "refactor/reticulate")
+remotes::install_github("appeler/ethnicolor")
 ```
 
 The first lookup or estimate can download Python and dependencies including
@@ -50,7 +50,7 @@ Rename any existing columns that would conflict with the model output.
 Replace `census_ln(x)` with `lookup_census_surname(data.frame(last = x), "last", year = 2010)`.
 Call it separately for 2000 or 2020. Replace the Florida surname interface
 with `estimate_florida_voter_surname()`. Models and categories differ from
-the historical experiments in [archive](archive/README.md).
+the historical experiments in the repository’s archive directory.
 
 <!-- adjacent:start -->
 

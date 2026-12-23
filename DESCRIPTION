@@ -1,6 +1,8 @@
 Package: ethnicolor
 Title: Name Pattern Estimates with 'ethnicolr'
-Version: 0.2.0.9000
+Version: 0.2.0
+Language: en-US
+Config/Needs/website: pkgdown
 Authors@R: c(
     person("Gaurav", "Sood", email = "gsood07@gmail.com", role = c("aut", "cre")),
     person("Pete", "Mohanty", role = "aut"))

@@ -4,3 +4,5 @@
 ^\.lintr$
 ^.*\.Rproj$
 ^\.Rproj\.user$
+^\.codespellrc$
+^_pkgdown\.yml$

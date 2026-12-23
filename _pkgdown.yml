@@ -1,0 +1,9 @@
+url: https://appeler.github.io/ethnicolor/
+template:
+  bootstrap: 5
+home:
+  title: "Census name lookups and name-pattern estimates in R"
+navbar:
+  structure:
+    left: [reference, articles, news]
+    right: [search, github]
