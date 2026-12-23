@@ -1,3 +1,5 @@
+#' @importFrom checkmate assert_character assert_choice assert_count assert_data_frame
+#' @importFrom checkmate assert_int assert_numeric
 #' @keywords internal
 "_PACKAGE"
 
@@ -39,31 +41,31 @@ result_columns <- function(result) {
 }
 
 run_model <- function(method, data, surname_column = NULL, first_name_column = NULL, ...) {
-  checkmate::assertDataFrame(data, min.rows = 1, col.names = "unique")
+  assert_data_frame(data, min.rows = 1, col.names = "unique")
   input <- data.frame(row_id = seq_len(nrow(data)))
   arguments <- list(...)
   for (field in c("surname", "first_name")) {
     column <- if (field == "surname") surname_column else first_name_column
     if (is.null(column)) next
-    checkmate::assertChoice(column, names(data))
+    assert_choice(column, names(data))
     x <- data[[column]]
     if (is.factor(x)) x <- as.character(x)
-    checkmate::assertCharacter(x, .var.name = column)
+    assert_character(x, .var.name = column)
     input[[field]] <- x
     arguments[[paste0(field, "_column")]] <- field
   }
   if (ncol(input) == 1L) stop("Supply a name column.")
   if (!is.null(arguments$year)) {
-    checkmate::assertInt(arguments$year)
-    arguments$year <- as.integer(arguments$year)
+    arguments$year <- assert_int(arguments$year, tol = 0, coerce = TRUE, .var.name = "year")
   }
   if (!is.null(arguments$mc_iterations)) {
-    checkmate::assertCount(arguments$mc_iterations, positive = TRUE)
-    arguments$mc_iterations <- as.integer(arguments$mc_iterations)
+    arguments$mc_iterations <- assert_count(
+      arguments$mc_iterations, positive = TRUE, tol = 0, coerce = TRUE, .var.name = "mc_iterations"
+    )
   }
   if (!is.null(arguments$target_prior)) {
-    checkmate::assertNumeric(arguments$target_prior, finite = TRUE, any.missing = FALSE,
-                             names = "unique", min.len = 1, lower = 0)
+    assert_numeric(arguments$target_prior, finite = TRUE, any.missing = FALSE,
+                   names = "unique", min.len = 1, lower = 0)
     arguments$target_prior <- as.list(arguments$target_prior)
   }
   backend <- ethnicolr()

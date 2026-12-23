@@ -66,3 +66,16 @@ test_that("optional model settings reach the Python backend", {
   baseline <- estimate_census_surname(input, "last")
   expect_false(isTRUE(all.equal(adjusted$white, baseline$white)))
 })
+
+test_that("years and simulation counts are exact before calling Python", {
+  local_mocked_bindings(ethnicolr = function() stop("backend reached"))
+  input <- data.frame(key = "example")
+  for (offset in c(-1e-9, 1e-9)) {
+    expect_error(lookup_census_surname(input, "key", year = 2020 + offset), "year")
+    expect_error(
+      estimate_census_surname(input, "key", mc_iterations = 100 + offset), "mc_iterations"
+    )
+  }
+  expect_error(estimate_census_surname(input, "key", year = 2020, mc_iterations = 100),
+               "backend reached")
+})

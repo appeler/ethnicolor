@@ -1,3 +1,7 @@
+# ethnicolor (development version)
+
+* Reject fractional years and simulation counts before calling Python.
+
 # ethnicolor 0.2.0
 
 - Use the 11 public functions from Python ethnicolr through reticulate. The
